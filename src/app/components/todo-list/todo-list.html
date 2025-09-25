@@ -1,0 +1,33 @@
+<div class="container position-relative">
+  <h1>To-Do App</h1>
+
+  <div class="todo-list-container mat-elevation-z3 p-3">
+    <mat-form-field appearance="outline" class="w-100 mb-2">
+      <mat-label>Search tasks by title</mat-label>
+      <input matInput placeholder="Search..." [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)" />
+    </mat-form-field>
+
+    <div class="todo-item-container mat-elevation-z2  p-2" *ngFor="let item of filteredTodos()" >
+        <mat-icon *ngIf="!item.completed" role="button" (click)="markAsCompleted(item)">radio_button_unchecked</mat-icon>
+        <mat-icon *ngIf="item.completed" class="text-success" role="button"  (click)="markAsInCompleted(item)">check_circle</mat-icon>
+        <div>
+            <p class="mb-1 fw-bold" [ngClass]="{'completed-todo': item.completed}"> {{item.title }}  </p>
+            <small>
+              Due: {{item.dueDate | date:'medium'}}
+              Priority: <span class="badge rounded-pill" [ngClass]="{'bg-danger': item.priority==='High', 'bg-primary':item.priority==='Medium', 'bg-success':item.priority==='Low'}" >
+                {{item.priority | titlecase }}
+              </span>
+            </small>
+
+        </div>
+
+        <button mat-icon-button class="ms-auto text-danger no-bg" (click)="deleteTodo(item)">
+            <mat-icon>highlight_off</mat-icon>
+        </button>
+    </div>
+  </div>
+
+  <button mat-fab class="add-todo-button" (click)="addNewTodo()"><mat-icon>add</mat-icon></button>
+</div>
+
+

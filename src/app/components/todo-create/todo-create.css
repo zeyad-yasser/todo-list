@@ -1,0 +1,9 @@
+
+.title-field {
+    flex-grow: 1;
+}
+
+.todo-submit{
+        margin-left: 40px;
+        margin-bottom: 20px;
+}

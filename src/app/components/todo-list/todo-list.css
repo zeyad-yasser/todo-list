@@ -1,0 +1,33 @@
+.todo-item-container,.todo-list-container{
+    border-radius: 10px;
+}
+
+.todo-list-container {
+ height:calc(100vh - 70px);
+ overflow: auto;
+}
+
+.todo-item-container {
+  display: flex;
+  align-items: center;   
+  justify-content: flex-start; 
+  gap: 0.5rem;           
+}
+
+.completed-todo{
+    text-decoration: line-through;
+    color: gray;
+
+}
+
+.add-todo-button{
+    position: absolute;
+    bottom: 30px;
+    right: 45px;
+}
+::ng-deep .mat-bottom-sheet-container-Medium,
+::ng-deep .mat-bottom-sheet-container-large,
+::ng-deep .mat-bottom-sheet-container-xlarge{
+    min-width:1320px !important;
+    width: 100%;
+}
